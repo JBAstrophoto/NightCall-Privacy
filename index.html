@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DarkWindow</title>
+  <meta name="description" content="Privacy Policy for the DarkWindow Android app by JB Astrophotography." />
+  <style>
+    :root {
+      --bg: #0a0a0d;
+      --surface: #141418;
+      --border: #24242c;
+      --text: #f2f2f5;
+      --muted: #9a9aa5;
+      --accent: #10b981;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f9fa;
+        --surface: #ffffff;
+        --border: #e2e5ea;
+        --text: #141418;
+        --muted: #525866;
+        --accent: #059669;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin: 2rem 0 0.65rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    p, li { font-size: 0.97rem; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .summary {
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    footer {
+      max-width: 760px;
+      margin: 1.25rem auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      main { padding: 1.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — DarkWindow</h1>
+    <p class="meta"><strong>Effective Date / Last Updated:</strong> December 19, 2026 &middot; <strong>Developer:</strong> John Bailey (JB Astrophotography)</p>
+
+    <div class="summary">
+      <strong>Short version:</strong> DarkWindow is a free, ad-free app with no user accounts, no analytics or ad trackers, and no developer-operated servers. Your observing sites, equipment profiles, thresholds, and checklists stay on your phone. Your device only sends observing coordinates or city search text directly to Open-Meteo and 7Timer! over HTTPS to fetch weather and sky forecasts.
+    </div>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>DarkWindow stores your configuration and cached forecasts strictly on your device using Android's sandboxed app storage (AsyncStorage). None of this data is uploaded to the developer:</p>
+    <ul>
+      <li><strong>Observing sites:</strong> Custom site labels, latitude, longitude, and timezone.</li>
+      <li><strong>Equipment &amp; preferences:</strong> Custom rig profiles, scoring thresholds, session checklists and completion states, unit preferences (Imperial or Metric), Red-Light Night Mode state, onboarding status, and alert preferences.</li>
+      <li><strong>Forecast cache &amp; diagnostics:</strong> Recent Open-Meteo and 7Timer! forecast payloads, fetch status/timestamps, notification deduplication markers, and the most recent local fetch or runtime error message (if any).</li>
+    </ul>
+
+    <h2>2. App Permissions</h2>
+    <ul>
+      <li><strong>Foreground Location (optional):</strong> DarkWindow requests foreground location permission (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>) only if you explicitly tap <em>Use Current Location</em> while adding or editing an observing site. It never requests or collects background location. You can decline location permission and use city search or manual latitude/longitude entry instead.</li>
+      <li><strong>Notifications (optional):</strong> On Android 13 and higher, DarkWindow requests <code>POST_NOTIFICATIONS</code> only if you enable observing alerts. All notifications are scheduled locally on your device; no remote push notification tokens are collected or sent to any push server.</li>
+      <li><strong>Background Tasks &amp; Network:</strong> When notifications are enabled, Android may periodically run an on-device background task to refresh weather data for your active observing site and update scheduled local alerts. Internet access is used solely to contact the third-party forecast and geocoding services listed below.</li>
+    </ul>
+
+    <h2>3. Third-Party Services &amp; Data Sent Off-Device</h2>
+    <p>DarkWindow does not run its own backend server. Your device connects directly over HTTPS to two free public APIs:</p>
+    <ul>
+      <li><strong>Open-Meteo</strong> (<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">open-meteo.com</a>): When you use city search, the search text you enter is sent directly to Open-Meteo's Geocoding API. When forecasts refresh, your active site's latitude, longitude, and unit preferences are sent directly to Open-Meteo's Forecast API to retrieve weather, cloud, wind, precipitation, temperature/dew-point, and solar/lunar data.</li>
+      <li><strong>7Timer!</strong> (<a href="https://www.7timer.info/" target="_blank" rel="noopener noreferrer">7timer.info</a>): When forecasts refresh, your active site's latitude and longitude are sent directly to the 7Timer! ASTRO API to retrieve seeing, transparency, and cloud-cover forecasts.</li>
+    </ul>
+    <p>These independent third-party services may receive and log standard network metadata (such as your IP address, timestamp, and requested query parameters or coordinates) according to their own privacy policies and terms of service.</p>
+
+    <h2>4. User-Initiated Sharing, Diagnostics &amp; Backups</h2>
+    <ul>
+      <li><strong>Share Tonight's Summary:</strong> Runs only when you tap Share and uses Android's native share sheet. Shared text omits exact GPS coordinates.</li>
+      <li><strong>Share / Copy Diagnostics:</strong> Runs only when you tap it. Diagnostics include app version, OS version, unit system, active site count, rig thresholds, notification permission status, API fetch status/timestamps, and recent error messages. Exact GPS coordinates are omitted or rounded to 1 decimal place.</li>
+      <li><strong>JSON Export / Import:</strong> Handled locally via files or clipboard you choose. Saved observing sites and coordinates are excluded by default unless you explicitly toggle them on.</li>
+    </ul>
+
+    <h2>5. No Accounts, Ads, Tracking, or Data Sales</h2>
+    <p>DarkWindow does not require account registration and contains no advertisements, advertising identifiers, third-party analytics SDKs, behavioral profiling, or crash-reporting trackers. The developer does not sell, rent, or trade any user data.</p>
+
+    <h2>6. Data Security</h2>
+    <p>Forecast and geocoding requests use HTTPS encryption in transit. Saved settings and cached forecasts remain inside Android's sandboxed application storage, protected by your device's operating system security.</p>
+
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <p>Because DarkWindow stores no personal data on developer-controlled servers, you control and can delete all app data directly on your device at any time:</p>
+    <ul>
+      <li>Delete individual sites, rigs, or checklist items inside the app.</li>
+      <li>Tap <strong>Reset All Data &amp; Start Over</strong> in Settings to wipe all local app data.</li>
+      <li>Open Android <strong>Settings &rarr; Apps &rarr; DarkWindow &rarr; Storage &rarr; Clear storage</strong>, or uninstall the app to remove all saved data permanently.</li>
+      <li>Revoke Location or Notification permissions at any time in Android system settings.</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>DarkWindow is a general-audience utility app and does not knowingly collect personal information from children under 13 (or the applicable age of consent in your jurisdiction). The developer operates no user accounts or servers collecting child data.</p>
+
+    <h2>9. Forecast Disclaimer</h2>
+    <p>Weather and astronomical forecasts come from external third-party public services and are provided for informational planning only. Availability and accuracy can vary; do not rely solely on DarkWindow to protect equipment from changing weather conditions.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>If DarkWindow's data practices change in a future update, this page will be updated with a revised effective date at the top.</p>
+
+    <h2>11. Contact</h2>
+    <p>For questions about this Privacy Policy or DarkWindow, contact:</p>
+    <p>
+      <strong>John Bailey</strong> — JB Astrophotography<br />
+      Email: <a href="mailto:unaverage.gamers@gmail.com">unaverage.gamers@gmail.com</a>
+    </p>
+  </main>
+  <footer>&copy; 2026 JB Astrophotography &middot; DarkWindow</footer>
+</body>
+</html>
